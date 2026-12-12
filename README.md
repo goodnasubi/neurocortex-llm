@@ -1,5 +1,31 @@
 # NeuroCortex-LLM (大脳新皮質-LLM)
 
+[English](#english-overview) | [日本語](#プロジェクトの目的)
+
+## English Overview
+
+**NeuroCortex-LLM is a research project exploring a brain-inspired alternative to Transformer-based language models.**
+
+The project starts from the structure and organization of the human brain—neurons, synapses, cortical columns, the hippocampus, basal ganglia, cerebellum, and their connectivity—and investigates how these principles can be integrated into language-model architectures.
+
+We combine a spiking cortical backbone with specialized modules for memory, action selection, and motor-like learning, connected through sparse "hub latent representations." This is not merely a performance-oriented Transformer variant: the design is guided by neural biological validity and the goal of discovering novel computation.
+
+### Repository guide
+
+- [`docs/brain-structure-research.md`](docs/brain-structure-research.md) — Quantitative neuroscience research, related "brain-inspired" LLM studies, and the proposed architecture
+- [`docs/step0-spiking-foundation.md`](docs/step0-spiking-foundation.md) — Implementation record and experiments for the spiking foundation
+- `src/neurocortex/` — Spiking-neuron implementations, discrimination tests, and small language-model experiments
+- `tests/` — Persistent pytest checks, including route-audit controls and tests preventing spiking implementations from degenerating into quantized models
+- `results/` — Experiment results in JSON and log formats
+
+### Current progress
+
+**Step 0: Spiking foundation — completed.** An adaptive-threshold LIF configuration passed all four conditions of the delay-recall discrimination test across five seeds. When the membrane-potential pathway was removed or replaced with a step-function control, the model lost the delay-recall capability as predicted. Jetson Nano energy measurements are also documented.
+
+**Steps 44.x: Hippocampal replay for continual learning — active.** We are testing replay strategies for catastrophic forgetting under replay-free, replay-content, and compute-matched controls. The current `CX4` candidate combines excerpt replay with a replay-count limit and is designed to reduce context overfitting. Full-scale revalidation on WikiText-103 (768d, 12 layers, GPT-2 BPE) is the next planned experiment.
+
+For detailed methods, experiments, numerical results, and references, see the Japanese technical documentation in [`docs/brain-structure-research.md`](docs/brain-structure-research.md) and [`docs/step0-spiking-foundation.md`](docs/step0-spiking-foundation.md).
+
 ## プロジェクトの目的
 
 人間の脳と同じように、脳を模擬した環境で、ニューロン＆シナプス結合し、人間の脳と同じ構造を持つLLMを作ってみたい。
