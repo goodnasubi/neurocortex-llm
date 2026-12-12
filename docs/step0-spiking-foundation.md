@@ -1,5 +1,9 @@
 # ステップ0: スパイキング基盤の立ち上げ — 実装と結果
 
+## English overview
+
+This document records the implementation and evaluation of the project’s initial spiking-neuron foundation: an adaptive-threshold leaky integrate-and-fire (ALIF) model with binary spikes and membrane state carried across token positions. In a controlled delayed-recall task, the spiking model achieved 100% accuracy at a delay of 16 across five seeds, while the step-function control and the membrane-state ablation performed at chance, supporting the role of temporal membrane dynamics in this task. This task-specific result does not establish a general language-modeling advantage: on the tested Japanese text, the spiking model’s perplexity was higher than that of the dense baseline. Jetson Nano energy-per-token measurement was not performed in this step. Detailed implementation methods, experimental results, and references are currently documented in Japanese.
+
 本書は `docs/brain-structure-research.md` 12.6節ステップ0の実施記録である。対応する
 設計判断は 12.3.1節（適応閾値LIF・二値スパイク・位置方向の膜電位）、12.5節（段階1の
 実行基盤）、12.6.1節（識別テストの設計）、12.9節（整数スパイク数方式の棄却）、

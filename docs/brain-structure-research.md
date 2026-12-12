@@ -1,5 +1,9 @@
 # 人間の脳の構造：情報収集メモ
 
+## English overview
+
+This document brings together quantitative findings on human brain structure and scale, neural circuits and plasticity, and research on brain-inspired language models. It reviews the distinct computational roles attributed to the hippocampus, basal ganglia, and cerebellum, and develops a modular brain-inspired language-model design. The evolving experimental record includes a small-scale continual-learning evaluation in which hippocampal-style replay using both partial excerpts and a limit on replay exposure (CX4) prevented the measured context-overfitting effect across five evaluation seeds and performed better than exposure limiting alone on the reported forgetting measure. This result is specific to the tested setup; a full-scale conceptual re-evaluation is described as a design, not as a completed result. Detailed methods, numerical results, and references are currently provided in Japanese.
+
 「脳を模擬した環境で、ニューロン＆シナプス結合し、人間の脳と同じ構造を持つLLMを作る」プロジェクトのための基礎調査。実際の脳の構造・スケール・学習則と、既存の脳型（brain-inspired）言語モデル研究を整理した。
 
 ## 1. 脳全体のスケール（定量データ）
